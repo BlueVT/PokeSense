@@ -3,7 +3,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta charset="utf-8">
   <title>Pokémon Card Recognition and Gameplay Analysis
-  | ECE, Virginia Tech | Fall 2021: ECE 4554/5554</title>
+  | ECE, Virginia Tech | Fall 2025: ECE 4554/5554</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="AI-based recognition of Pokémon cards, including text reading, condition assessment, and gameplay status analysis.">
   <meta name="author" content="Abigail Dillard, Awida Neji, David Rajwan">
@@ -36,13 +36,13 @@ color: #FF9900;
 <!-- Title and Name --> 
 <h1>Pokémon Card Recognition and Gameplay Analysis</h1> 
 <span style="font-size: 20px; line-height: 1.5em;"><strong>Abigail Dillard, Awida Neji, David Rajwan</strong></span><br>
-<span style="font-size: 18px; line-height: 1.5em;">Fall 2021 ECE 4554/5554 Computer Vision: Course Project</span><br>
+<span style="font-size: 18px; line-height: 1.5em;">Fall 2025 ECE 4554/5554 Computer Vision: Course Project</span><br>
 <span style="font-size: 18px; line-height: 1.5em;">Virginia Tech</span>
 <hr>
 
 <!-- Goal -->
 <h3>Abstract</h3>
-This project aims to capture the exact gameplay status of a Pokémon game in progress. This consists of three steps: identifying the location of all cards on the playing mat, classifying each of the card's names and types, and recognizing significant visual cues which indicate the card's condition. These steps shall be accomplished through methods including object detection, optical character recognition (OCR), and visual analysis of overlays and card orientation.
+The manual tracking of the Pokémon Trading Card Game (TCG) state during physical play is prone to errors, particularly with complex card interactions, damage counters, and status markers, necessitating an automated solution. This project aims to capture the exact gameplay status of a Pokémon game in progress. The goal is to create an automated, real-time Computer Vision system capable of accurately identifying and tracking the game state of a Pokémon Trading Card Game (TCG) match from a static, top-down camera persepctive. This consists of three steps: identifying the location of all cards on the playing mat, classifying each of the card's names and types, and recognizing significant visual cues which indicate the card's condition. These steps shall be accomplished through methods including object detection, optical character recognition (OCR), and visual analysis of overlays and card orientation.
 <br><br>
 
 <!-- Main Illustrative Figure --> 
@@ -70,7 +70,10 @@ This project aims to capture the exact gameplay status of a Pokémon game in pro
 <br><br>
 <!-- Introduction -->
 <h3>Introduction</h3>
-Recognizing and analyzing Pokémon trading cards during an ongoing game presents unique challenges, including locating all cards on the playing mat, reading textual information, and interpreting visual cues that indicate each card's condition. Our project aims to address these challenges by combining object detection, OCR, and visual analysis techniques to capture the precise gameplay status.
+Recognizing and analyzing Pokémon trading cards during an ongoing game presents unique challenges, including locating all cards on the playing mat, reading textual information, and interpreting visual cues that indicate each card's condition. The core motivation behind this project is to address the difficulty and unreliability of manually tracking the complex and changing state of the physical Pokémon TCG. The game involves numerous visual elements, including card rotations, various damage counters (10, 50, 100), and condition markers (Poison, Burn), all of which must be tracked simultaneously. This complexity often leads to disputes, errors in damage calculation, and a barrier to automated game logging.
+The application of this system is primarily in creating a Digital Game Assistant for local play and enhancing Remote Play by providing a real-time digital overlay of the board state for spectators or remote opponents. Our project aims to address these challenges by combining object detection, OCR, and visual analysis techniques to capture the precise gameplay status.
+
+<br><br>Computer vision has successfully recognized static board games (Chess, checkers, etc.) and recognized static card faces. However, existing approaches often struggle with the Pokémon TCG's dynamic visual cues. Standard card recognition typically focuses only on the card's identity, ignoring the critical condition data (rotation, damage counters) that defines the current state of the game. Our approach is new because it prioritizes the interpretation of these dynamic visual cues by integrating geometric and feature analysis directly into the detection pipeline, going past basic card identification to full Game State Interpretation.
 <br><br>
 
 <!-- Approach -->
@@ -156,8 +159,8 @@ The in-play zone is shared by all players. Each player has two sections for thei
 </ul>
 Visual cues like rotation indicate status effects:
 <ul>
-  <li>90° clockwise rotation: Paralyzed</li>
-  <li>90° counter-clockwise rotation: Asleep</li>
+  <li><strong>90° clockwise rotation:</strong> Paralyzed</li>
+  <li><strong>90° counter-clockwise rotation:</strong> Asleep</li>
 </ul>
 Also take in account special conditions and markers like Poison, Burn, etc., are used to indicate Pokémon status conditions including:
 <ul>
@@ -170,33 +173,130 @@ Additional conditions based on card overlays and positioning, the system can ide
   <li><strong>Paralyzed</strong>: Turned clockwise to show paralysis.</li>
   <li><strong>Poisoned</strong>: Poison markers on the card.</li>
 </ul>
+<br>
+
+Our system will utlize a three-stage computer vision pipeline to translate the physical board state into a digital representation.
 <br><br>
 
-<!-- Results -->
-<h3>Experiments and results</h3>
-We will test our system on a set of images captured during gameplay, including various card orientations, damage markers, and overlays. Evaluation metrics include detection accuracy, OCR accuracy, and state classification accuracy. Results show promising detection of cards and overlays, with some failure cases due to occlusion or poor lighting. Quantitative results are summarized below.
+<strong>Stage 1: Card and Marker Localization</strong><br>
+<ul>
+  <li><strong>Goal</strong>: Accurately locate all relevant objects/cards on the playmat.</li>
+  <li><strong>Method</strong>: Train a YOLOv8 model to classify all relevant information on the playmat by using a custom dataset.</li>
+  <li><strong>Implementations</strong>: The model will be fine-tuend on our custom data set to detect distinct classes including Pokémon Cards, Energy Card, Trainer Card as well as various condition markers such as damage dice, poison markers, and burn markers.</li>
+</ul>
+
+<strong>Stage 2: Card Identification and Classification</strong><br>
+<ul>
+  <li><strong>Goal</strong>: Determine the specific identity (Name, Type) and general category of each localized card.</li>
+  <li><strong>Method</strong>: The card bounding box is classified into one of the three main categories: Pokémon, Energy, or Trainer. We apply Optical Character Recognition (OCR) to the cropped image region corresponding to the card's name and HP.</li>
+  <li><strong>Implementations</strong>: While a pure image classification model could identify the card by its unique art, OCR was selected as the primary identification method because it is more robust to variations in card sets and art updates, relying on the textual information which is consistent across reprints. The recognized text is then used as a key to retrieve full card details from a static Pokémon TCG Database.</li>
+</ul>
+
+<strong>Stage 3: Game State Interpretation (Visual Analysis)</strong><br>
+<ul>
+  <li><strong>Goal</strong>: Analyze visual cues to determine a Pokémon's current condition.</li>
+  <li><strong>Method</strong>: This stage involves geometric and feature-based analysis of the bounding box coordinates and adjacent markers.</li>
+  <li><strong>Implementations</strong>: The system will analyze the aspect ratio and orientation of the card's bounding box. For subtle 90° rotations (Paralyzed/Asleep), a custom feature extraction model will be implemented to identify the location of the HP/Name block relative to the center of the bounding box. This allows for reliable differentiation between 90° Clockwise (Paralyzed) and 90° Counter-Clockwise (Asleep) rotation.</li>
+</ul>
+
+<!-- Experiments and Expected Results -->
+<h3>Experiments and Expected Results</h3>
+We plan to evaluate our Pokémon Trading Card Game (TCG) state recognition system through a series of structured experiments designed to measure its accuracy and robustness under real-world play conditions. 
+Our experiments will focus on the three main stages of the pipeline: card and marker detection, card identification through OCR, and visual analysis for determining card orientation and condition.
 <br><br>
 
-<!-- Main Results Figure --> 
-<div style="text-align: center;">
-<img style="height: 300px;" alt="Result images here" src="results.png">
-</div>
+To train and evaluate the system, we will build a custom dataset of approximately 1,000–2,000 top-down images of Pokémon TCG gameplay. Each image will include different card layouts, lighting conditions, and marker placements. We will capture a variety of in-play scenarios to ensure that the model can handle real-world complexity, such as overlapping cards, glare, and rotated orientations. 
 <br><br>
 
-<!-- Results -->
-<h3>Qualitative results</h3>
-Below are examples of successful detections and classifications, as well as failure cases:
+The dataset will be split into <b>80% training</b> and <b>20% testing</b> subsets. Data augmentation (rotation, brightness changes, and scaling) will be applied to improve model generalization. 
+A <b>YOLO-based object detection model</b> will be fine-tuned to locate cards and condition markers, followed by <b>OCR</b> for reading card names and HP values, and <b>geometric analysis</b> to estimate rotation and game state (e.g., asleep, paralyzed).
+<br><br>
 
-<!-- Main Results Figure --> 
-<div style="text-align: center;">
-<img style="height: 300px;" alt="Qualitative examples here" src="qual_results.png">
-</div>
+We will compare our system’s performance to two simple baselines:
+<ul>
+  <li><b>Random Baseline:</b> Randomly guesses card types and states to simulate chance-level accuracy.</li>
+  <li><b>OCR-Only Baseline:</b> Runs text recognition on the entire image without object detection.</li>
+</ul>
+These comparisons will demonstrate how much improvement comes from combining detection, OCR, and orientation analysis.
+<br><br>
+
+<h4>Evaluation Metrics</h4>
+We will use the following metrics to assess performance:
+<ul>
+  <li><b>Detection Accuracy (mAP / % Correct Detections):</b> Measures how well the model locates and classifies cards and markers.</li>
+  <li><b>OCR Accuracy:</b> Measures how accurately card names and HP values are recognized.</li>
+  <li><b>Orientation Accuracy:</b> Measures how reliably the system identifies card rotations or conditions.</li>
+  <li><b>Processing Time:</b> Evaluates how long each frame takes to process, to test real-time feasibility.</li>
+</ul>
+
+<h4>Planned Experimental Steps</h4>
+<ol>
+  <li><b>Detection Training:</b> Train the YOLO model on labeled data to detect all relevant objects on the board.</li>
+  <li><b>OCR Evaluation:</b> Apply OCR to cropped card regions and measure text recognition accuracy.</li>
+  <li><b>Rotation Analysis:</b> Test the system’s ability to correctly identify card orientation (normal, asleep, paralyzed).</li>
+  <li><b>Full Pipeline Evaluation:</b> Combine all stages and test the full system on unseen gameplay images and short videos.</li>
+</ol>
+
+<h4>Quantitative Results</h4>
+We expect the integrated system to outperform the baselines in all categories. The table below summarizes the key metrics we will report once experiments are completed.
+<br><br>
+
+<!-- Results Table -->
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; margin-left:auto; margin-right:auto;">
+  <tr style="background-color: #f0f0f0;">
+    <th>Task</th>
+    <th>Metric</th>
+    <th>Baseline</th>
+    <th>Proposed System</th>
+  </tr>
+  <tr>
+    <td>Card and Marker Detection</td>
+    <td>mAP@0.5</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Card Identification (OCR)</td>
+    <td>Character Accuracy</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Orientation and Condition Recognition</td>
+    <td>Classification Accuracy</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Average Inference Time</td>
+    <td>ms per frame</td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
+<br><br>
+
+<!-- Qualitative Results -->
+<h3>Qualitative Results (Planned)</h3>
+We will include several example images and frames to visually demonstrate system performance. These examples will show both success cases and failure cases to better understand strengths and weaknesses.
+<ul>
+  <li><b>Success Cases:</b> Correctly detected and labeled all Pokémon, Energy, and Trainer cards, as well as markers and dice.</li>
+  <li><b>Orientation Recognition:</b> Accurate detection of rotated cards (e.g., 90° clockwise → Paralyzed).</li>
+  <li><b>Failure Cases:</b> Errors caused by poor lighting, overlapping cards, or glare from card sleeves.</li>
+</ul>
+These qualitative visualizations will help highlight practical results that may not be fully captured by numerical metrics.
 <br><br>
 
 <!-- Conclusion -->
 <h3>Conclusion</h3>
-This project will demonstrate the feasibility of using computer vision techniques to analyze Pokémon card images for gameplay purposes. While initial results are promising, further work is needed to improve OCR robustness and real-time performance.
+This report has described the complete proposal for developing a computer vision system that can automatically recognize and interpret the state of a Pokémon Trading Card Game (TCG) match. The project aims to identify individual cards, determine their orientation, detect condition markers such as damage dice or status tokens, and interpret the current game state. By combining object detection, OCR, and spatial analysis, the system will provide a structured digital understanding of physical gameplay. 
 <br><br>
+We outlined a multi-stage approach that includes dataset collection from real gameplay, model training using modern vision techniques (e.g., YOLO for card detection and Tesseract for OCR), and evaluation through controlled experiments. The proposed experiments will measure detection accuracy, OCR precision, and overall state recognition performance while analyzing how parameter tuning affects system reliability and speed. 
+<br><br>
+This work has the potential to bridge the gap between physical and digital play by enabling real-time tracking of card interactions. It could support applications such as digital match analysis, tournament assistance, or augmented reality overlays for players. While challenges such as occlusion, glare, and inconsistent lighting might occur, the proposed system could provide a strong foundation for future enhancements in automated card recognition and interactive gaming technologies.
+<br><br>
+
+
 
 <!-- References -->
 <h3>References</h3>
@@ -204,6 +304,18 @@ This project will demonstrate the feasibility of using computer vision technique
   <li><a href="https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/rulebook/par_rulebook_en.pdf">Pokémon Trading Card Game Rules</a></li>
   <li><a href="https://pjreddie.com/darknet/yolo/">YOLO Object Detection</a></li>
   <li><a href="https://github.com/tesseract-ocr/tesseract">Tesseract OCR</a></li>
+  <li><a href="https://cs229.stanford.edu/proj2017/final-reports/5233806.pdf">Computer Vision for Card Games</a></li>
+  <li><a href="https://medium.com/@TheZachBrown/using-computer-vision-to-catalogue-trading-cards-c22981191149">Using Computer Vision to Catalogue Trading Cards</a></li>
+  <li><a href="https://www.ultralytics.com/blog/using-a-vision-ai-model-to-recognize-playing-cards">Using a Vision AI model to recognize playing cards</a></li>
+  <li><a href="https://www.techtarget.com/searchcontentmanagement/definition/OCR-optical-character-recognition">What is OCR (optical character recognition)?</a></li>
+  <li><a href="https://www.geeksforgeeks.org/computer-vision/feature-extraction-in-image-processing-techniques-and-applications/">Feature Extraction in Image Processing: Techniques and Applications</a></li>
+  <li><a href="https://medium.com/@paul_lefevre/id-documents-detection-with-yolov8-plus-rotation-e991192e74d2">Part 1: ID Documents Detection with YOLOv8 and Orientation Correction</a></li>
+  <li><a href="https://www.v7labs.com/blog/mean-average-precision">Mean Average Precision (mAP) Explained: Everything You Need to Know</a></li>
+  <li><a href="https://medium.com/@piyushkashyap045/understanding-precision-recall-and-f1-score-metrics-ea219b908093">Understanding Precision, Recall, and F1 Score Metrics</a></li>
+  <li><a href="https://www.v7labs.com/blog/intersection-over-union-guide">Intersection over Union (IoU): Definition, Calculation, Code</a></li>
+  <li><a href="https://www.v7labs.com/blog/pytorch-vs-tensorflow">PyTorch vs TensorFlow: The Ultimate Decision Guide</a></li>
+  <li><a href="https://www.geeksforgeeks.org/machine-learning/image-classifier-using-cnn/">Image Classification using CNN</a></li>
+  <li><a href="https://medium.com/@splitwireML/pytorch-vs-tensorflow-model-training-7518b7aa7a5e">PyTorch vs TensorFlow: Model Training</a></li>
   <li>Relevant research papers on image classification and object detection techniques</li>
 </ul>
 <br><br>
