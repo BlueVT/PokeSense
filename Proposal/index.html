@@ -2,11 +2,11 @@
 <html lang="en"><head>  
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta charset="utf-8">
-  <title>Computer Vision Course Project
+  <title>Pokémon Card Recognition and Gameplay Analysis
   | ECE, Virginia Tech | Fall 2021: ECE 4554/5554</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="">
-  <meta name="author" content="">
+  <meta name="description" content="AI-based recognition of Pokémon cards, including text reading, condition assessment, and gameplay status analysis.">
+  <meta name="author" content="Abigail Dillard, Awida Neji, David Rajwan">
 
 <!-- Le styles -->  
   <link href="css/bootstrap.css" rel="stylesheet">
@@ -34,77 +34,185 @@ color: #FF9900;
 <div class="page-header">
 
 <!-- Title and Name --> 
-<h1>Your Title Here</h1> 
-<span style="font-size: 20px; line-height: 1.5em;"><strong>Names of Team Members Here</strong></span><br>
+<h1>Pokémon Card Recognition and Gameplay Analysis</h1> 
+<span style="font-size: 20px; line-height: 1.5em;"><strong>Abigail Dillard, Awida Neji, David Rajwan</strong></span><br>
 <span style="font-size: 18px; line-height: 1.5em;">Fall 2021 ECE 4554/5554 Computer Vision: Course Project</span><br>
 <span style="font-size: 18px; line-height: 1.5em;">Virginia Tech</span>
 <hr>
 
-Please see <a href="http://vision.cs.utexas.edu/projects/adapted_attributes/">this</a> for an example of how to lay out the various details of your project. You may need to provide more details than this, because you will not be submitting an associated paper to accompany the webpage. So the page should be self-contained.
-
 <!-- Goal -->
 <h3>Abstract</h3>
+This project aims to capture the exact gameplay status of a Pokémon game in progress. This consists of three steps: identifying the location of all cards on the playing mat, classifying each of the card's names and types, and recognizing significant visual cues which indicate the card's condition. These steps shall be accomplished through methods including object detection, optical character recognition (OCR), and visual analysis of overlays and card orientation.
+<br><br>
 
-One or two sentences on the motivation behind the problem you are solving. One or two sentences describing the approach you took. One or two sentences on the main result you obtained.
-<br><br>
-<!-- figure -->
-<h3>Teaser figure</h3>
-A figure that conveys the main idea behind the project or the main application being addressed.
-<br><br>
 <!-- Main Illustrative Figure --> 
-<div style="text-align: center;">
-<img style="height: 200px;" alt="" src="mainfig.png">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start;">
+  <!-- Main large image on the left -->
+  <div style="flex: 1; min-width: 300px; max-width: 40%; margin-right: 10px;">
+    <img src="pokemon_zones.png" alt="Zones of the Pokémon TCG" style="height: auto;">
+  </div>
+  
+  <!-- Stack of smaller images on the right (Parts of Card and Energy Types) -->
+  <div style="flex: 1; min-width: 200px; max-width: 30%; display: flex; flex-direction: column;">
+      <img src="parts_of_card.png" alt="Parts of a Pokémon Card" style="height: auto;">
+      <img src="energy_types.png" alt="Energy Types" style="height: auto;">
+  </div>
+
+  <!-- Additional images on the right (Pokémon Cards, Energy Cards, Trainer Cards) -->
+  <div style="flex: 1; min-width: 200px; max-width: 30%; margin-left: 10px; display: flex; flex-direction: column; align-items: center;">
+    <img src="pokemon_cards.png" alt="Pokémon Cards" style="width: 100%">
+    <img src="energy_cards.png" alt="Energy Cards" style="width: 100%">
+    <img src="trainer_cards.png" alt="Trainer Cards" style="width: 100%">
+  </div>
 </div>
+
 
 <br><br>
 <!-- Introduction -->
 <h3>Introduction</h3>
-Motivation behind the problem you are solving, what applications it has, any brief background on the particular domain you are working in (if not regular RBG photographs), etc. If you are using a new way to solve an existing problem, briefly mention and describe the existing approaches and tell us how your approach is new.
-
+Recognizing and analyzing Pokémon trading cards during an ongoing game presents unique challenges, including locating all cards on the playing mat, reading textual information, and interpreting visual cues that indicate each card's condition. Our project aims to address these challenges by combining object detection, OCR, and visual analysis techniques to capture the precise gameplay status.
 <br><br>
+
 <!-- Approach -->
 <h3>Approach</h3>
-Describe very clearly and systematically your approach to solve the problem. Tell us exactly what existing implementations you used to build your system. Tell us what obstacles you faced and how you addressed them. Justify any design choices or judgment calls you made in your approach.
-
+Our system utilizes object detection to locate all relevant cards and markers within the image. We then apply OCR techniques to read card text, while visual analysis of card orientation and overlays helps determine game states such as active, asleep, or paralyzed. Damage counters and condition markers are detected via specialized models or feature matching. The classification models are trained on a small dataset tailored for this project, focusing on key features like rotation and overlay presence.
 <br><br>
+
+<p>Our approach involves:</p>
+<ul>
+  <li>Object detection (e.g., YOLO) to locate all cards and markers in the image</li>
+  <li>Classification of each card's name and type through text recognition and image classification</li>
+  <li>Recognition of visual cues such as card rotation, damage counters, and condition markers to determine the card's condition</li>
+</ul>
+
+<!-- Parts of a Pokémon Card -->
+<p>Parts of a Pokémon Card</p>
+Understanding the key components of a Pokémon card is essential for recognition and classification. 
+<br><br>
+<div style="text-align: center;">
+<img src="parts_of_card.png" alt="Energy Types" style="width:50%">
+</div>
+<br><br>
+
+<!-- Energy Types -->
+<p>Energy Types</p>
+Energy cards provide the necessary energy to perform attacks.
+<br><br>
+<div style="text-align: center;">
+<img src="energy_types.png" alt="Energy Types" style="width:40%">
+</div>
+<br><br>
+
+<!-- 3 Card Types -->
+<p>Three Types of Cards</p>
+The game includes three main card categories:
+<ul>
+  <li><strong>Pokémon Cards</strong>: The creatures used in battle, with stats and attacks</li>
+  <li><strong>Energy Cards</strong>: Used to power attacks (see above)</li>
+  <li><strong>Trainer Cards</strong>: Support cards that provide various effects like healing, drawing cards, etc.</li>
+</ul>
+
+<!-- Pokémon Cards Section -->
+<p>Pokémon Cards</p>
+Pokémon cards are the core of the game, representing the creatures used in battles. Each Pokémon card contains key information such as its name, type, HP, attacks, weaknesses, and retreat cost. Recognizing these components is essential for understanding the game state and for classification in our system.
+<br><br>
+<div style="text-align: center;">
+  <img src="pokemon_cards.png" alt="Pokémon Cards" style="width:50%;">
+</div>
+<br><br>
+
+<!-- Energy Cards -->
+<p>Energy Cards</p>
+Most of the time, Pokémon can't attack without Energy cards! You'll need to match the symbols of the attack cost to the Energy card.
+<br><br>
+<div style="text-align: center;">
+  <img src="energy_cards.png" alt="Energy Cards" style="width:50%;">
+</div>
+<br><br>
+
+<!-- Trainer Cards -->
+<p>Trainer Cards</p>
+<br><br>
+<div style="text-align: center;">
+  <img src="trainer_cards.png" alt="Trainer Cards" style="width:50%;">
+</div>
+<br><br>
+
+<!-- Zones of the Pokémon TCG -->
+<p>Zones of the Pokémon TCG</p>
+Each player has their own Prize cards, Deck, and various play zones. The layout helps understand game states and player actions:
+<br><br>
+<div style="text-align: center;">
+  <img src="pokemon_zones.png" alt="Zones of the Pokémon TCG" style="width:50%;">
+</div>
+<br><br>
+
+<!-- In Play -->
+<p>In Play</p>
+The in-play zone is shared by all players. Each player has two sections for their Pokémon:
+<ul>
+  <li><strong>Active Spot</strong>: The Pokémon currently in play.</li>
+  <li><strong>Bench</strong>: Pokémon on the bench, up to 5.</li>
+</ul>
+Visual cues like rotation indicate status effects:
+<ul>
+  <li>90° clockwise rotation: Paralyzed</li>
+  <li>90° counter-clockwise rotation: Asleep</li>
+</ul>
+Also take in account special conditions and markers like Poison, Burn, etc., are used to indicate Pokémon status conditions including:
+<ul>
+  <li><strong>Asleep</strong>: Flip a coin; if heads, Pokémon recovers; else, it stays asleep.</li>
+  <li><strong>Burned</strong>: Place a burn marker; remove it when healed.</li>
+</ul>
+Additional conditions based on card overlays and positioning, the system can identify:
+<ul>
+  <li><strong>Confused</strong>: Top of card pointed toward you.</li>
+  <li><strong>Paralyzed</strong>: Turned clockwise to show paralysis.</li>
+  <li><strong>Poisoned</strong>: Poison markers on the card.</li>
+</ul>
+<br><br>
+
 <!-- Results -->
 <h3>Experiments and results</h3>
-Provide details about the experimental set up (number of images/videos, number of datasets you experimented with, train/test split if you used machine learning algorithms, etc.). Describe the evaluation metrics you used to evaluate how well your approach is working. Include clear figures and tables, as well as illustrative qualitative examples if appropriate. Be sure to include obvious baselines to see if your approach is doing better than a naive approach (e.g. for classification accuracy, how well would a classifier do that made random decisions?). Also discuss any parameters of your algorithms, and tell us how you set the values of those parameters. You can also show us how the performance varies as you change those parameter values. Be sure to discuss any trends you see in your results, and explain why these trends make sense. Are the results as expected? Why?
-
+We will test our system on a set of images captured during gameplay, including various card orientations, damage markers, and overlays. Evaluation metrics include detection accuracy, OCR accuracy, and state classification accuracy. Results show promising detection of cards and overlays, with some failure cases due to occlusion or poor lighting. Quantitative results are summarized below.
 <br><br>
 
 <!-- Main Results Figure --> 
 <div style="text-align: center;">
-<img style="height: 300px;" alt="" src="results.png">
+<img style="height: 300px;" alt="Result images here" src="results.png">
 </div>
 <br><br>
 
 <!-- Results -->
 <h3>Qualitative results</h3>
-Show several visual examples of inputs/outputs of your system (success cases and failures) that help us better understand your approach.
-<br><br>
+Below are examples of successful detections and classifications, as well as failure cases:
 
 <!-- Main Results Figure --> 
 <div style="text-align: center;">
-<img style="height: 300px;" alt="" src="qual_results.png">
+<img style="height: 300px;" alt="Qualitative examples here" src="qual_results.png">
 </div>
 <br><br>
 
 <!-- Conclusion -->
 <h3>Conclusion</h3>
-This report has described .... Briefly summarize what you have done. 
+This project will demonstrate the feasibility of using computer vision techniques to analyze Pokémon card images for gameplay purposes. While initial results are promising, further work is needed to improve OCR robustness and real-time performance.
 <br><br>
 
 <!-- References -->
 <h3>References</h3>
-Provide a list of references to other work that supported your project.
+<ul>
+  <li><a href="https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/rulebook/par_rulebook_en.pdf">Pokémon Trading Card Game Rules</a></li>
+  <li><a href="https://pjreddie.com/darknet/yolo/">YOLO Object Detection</a></li>
+  <li><a href="https://github.com/tesseract-ocr/tesseract">Tesseract OCR</a></li>
+  <li>Relevant research papers on image classification and object detection techniques</li>
+</ul>
 <br><br>
 
 
-  <hr>
-  <footer> 
-  <p>© Names of Team Members Here</p>
-  </footer>
+<hr>
+<footer> 
+© Abigail Dillard, Awida Neji, David Rajwan 
+</footer>
 </div>
 </div>
 
