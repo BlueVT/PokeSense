@@ -1,5 +1,0 @@
-pokemon
-trainer
-energy
-dice
-marker
