@@ -1,0 +1,12 @@
+path: ../dataset/dataset_yolo
+
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: pokemon
+  1: trainer
+  2: energy
+  3: dice
+  4: marker

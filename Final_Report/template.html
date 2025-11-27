@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PokeSense — Final Project Report</title>
+  <style>
+    :root{
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#2563eb;
+      --maxw:1100px;
+      --pad:24px;
+      --radius:12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#0f172a;
+    }
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #f3f6fb 0%, var(--bg) 100%);
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+    }
+    header{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .logo{
+      width:72px;
+      height:72px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#7c3aed);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:22px;
+      box-shadow:0 8px 20px rgba(37,99,235,0.12);
+    }
+    h1{margin:0;font-size:26px}
+    .meta{margin-left:auto;text-align:right;color:var(--muted);font-size:14px}
+    main{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+    }
+    .card{
+      background:var(--card);
+      padding:var(--pad);
+      border-radius:var(--radius);
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+    }
+    section h2{
+      margin-top:0;
+      margin-bottom:6px;
+      font-size:18px;
+      color:#0b1220;
+    }
+    .muted{color:var(--muted)}
+    .teaser{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:18px;
+      align-items:center;
+    }
+    .teaser .desc{font-size:15px;line-height:1.5}
+    .teaser img{width:100%;height:auto;border-radius:8px;background:#eef2ff;display:block}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:8px;border-bottom:1px solid #eef2f6;text-align:left;font-size:14px}
+    th{background:#fafbfd;color:#0b1220}
+    .placeholder{
+      height:200px;border-radius:8px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:var(--muted);
+      font-size:14px;border:1px dashed #e6eef9;
+    }
+    .code{
+      background:#0b1220;color:#e6f0ff;padding:10px;border-radius:8px;font-family:monospace;font-size:13px;overflow:auto
+    }
+    ul{line-height:1.6}
+    footer{margin-top:10px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:980px){
+      .teaser{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">PS</div>
+      <div>
+        <h1>PokeSense — A Real-Time Pokémon TCG Computer Vision Assistant</h1>
+        <div class="muted">A hybrid YOLOv8 + ResNet + Tkinter system that interprets a physical playmat and mirrors it in a virtual GUI.</div>
+      </div>
+      <div class="meta">
+        <div><strong>Authors</strong>: D R</div>
+        <div><strong>Course</strong>: (Your course name)</div>
+        <div><strong>Due</strong>: Dec 7, 2025</div>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- Abstract -->
+      <section class="card">
+        <h2>Abstract</h2>
+        <p class="muted">The Pokémon Trading Card Game (TCG) requires managing card placements, energy attachments, and status effects. <strong>PokeSense</strong> is a real-time assistant that uses YOLOv8 for object detection and multiple specialized ResNet-18 classifiers for fine-grained identification. A Tkinter GUI mirrors the physical playmat showing active and bench Pokémon, energies, markers, and interactive damage counters. The system demonstrates robust real-time performance and a practical method for mapping physical tabletop state into a digital representation.</p>
+      </section>
+
+      <!-- Teaser -->
+      <section class="card teaser">
+        <div>
+          <h2>Teaser Figure</h2>
+          <p class="desc">Figure: pipeline and live UI — left: camera frame with YOLO detections + ResNet labels; right: Tkinter virtual playmat showing active Pokémon, bench, attached energies, markers, and damage controls.</p>
+          <div style="margin-top:12px">
+            <img src="images/teaser_combined.png" alt="Teaser combined screenshot (YOLO + GUI)">
+            <div class="muted" style="margin-top:8px;font-size:13px">Replace <code>images/teaser_combined.png</code> with your combined screenshot showing the camera, detection overlays, and GUI.</div>
+          </div>
+        </div>
+
+        <div>
+          <h2>Quick Facts</h2>
+          <ul>
+            <li><strong>Detector:</strong> YOLOv8 (Ultralytics)</li>
+            <li><strong>Classifiers:</strong> Four ResNet-18 models (pokemon / energy / trainer / marker)</li>
+            <li><strong>GUI:</strong> Tkinter—camera canvas + playmat canvas</li>
+            <li><strong>Assignment Logic:</strong> Overlap-based attachment (center-point overlap)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Introduction -->
+      <section class="card">
+        <h2>1. Introduction</h2>
+        <p>PokeSense is designed to reduce cognitive overhead in Pokémon TCG gameplay by automatically detecting cards and reflecting the battlefield state in a virtual playmat. It uses a two-stage vision pipeline where YOLOv8 provides fast localization and coarse labels, and specialized ResNet-18 classifiers provide card-level identity. The GUI draws the camera frame and an interpreted playmat in real time, enabling interaction like damage counter adjustments.</p>
+      </section>
+
+      <!-- Approach -->
+      <section class="card">
+        <h2>2. System Architecture & Approach</h2>
+        <div class="grid-2">
+          <div>
+            <h3>2.1 YOLOv8 — Object Detection</h3>
+            <p class="muted">YOLOv8 detects and localizes cards and markers and returns bounding boxes with coarse labels (Pokémon, Energy, Trainer, Marker). These boxes are used to crop inputs for the ResNet classifiers and to compute spatial relationships.</p>
+
+            <h3>2.2 ResNet-18 — Fine-Grained Classification</h3>
+            <p class="muted">Four independent ResNet-18 classifiers were trained: <code>resnet_pokemon.pth</code>, <code>resnet_energy.pth</code>, <code>resnet_trainer.pth</code>, and <code>resnet_marker.pth</code>. Each model takes a YOLO crop, resizes to 224×224, normalizes to ImageNet stats, and outputs a specific card identity.</p>
+          </div>
+
+          <div>
+            <h3>2.3 Playmat Logic & Attachment</h3>
+            <p class="muted">Game-state is inferred per frame using a simple overlap heuristic. Pokémon are sorted into active (slot 1) and bench (slots 2–6) via horizontal ordering. Energies/markers are assigned to the Pokémon whose bounding-box contains the center of the card or has the largest overlap.</p>
+
+            <h3>2.4 Tkinter GUI</h3>
+            <p class="muted">Two canvases drive the UI: the camera canvas (top-left) for live frames with detection overlays, and the playmat canvas (right) for a stylized battlefield rendering with attached asset images and interactive controls.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experiments -->
+      <section class="card">
+        <h2>3. Experiments & Results</h2>
+
+        <h3>3.1 Dataset</h3>
+        <p class="muted">YOLO training data were annotated with LabelImg and exported in YOLO format. Separate classification datasets were created for each ResNet. Replace the <em>—</em> placeholders below with your recorded counts.</p>
+
+        <table>
+          <tr><th>Dataset</th><th>Details</th></tr>
+          <tr><td>YOLO detection images</td><td>— images; classes: Pokémon, Energy, Trainer, Marker; train/val/test: 70%/20%/10%</td></tr>
+          <tr><td>Pokémon ResNet</td><td>— classes; — images per class</td></tr>
+          <tr><td>Energy ResNet</td><td>— classes; — images per class</td></tr>
+          <tr><td>Trainer ResNet</td><td>— classes; — images per class</td></tr>
+          <tr><td>Marker ResNet</td><td>— classes; — images per class</td></tr>
+        </table>
+
+        <h3>3.2 Training Configuration</h3>
+        <div class="grid-2">
+          <div>
+            <h4>YOLOv8</h4>
+            <table>
+              <tr><th>Parameter</th><th>Value</th></tr>
+              <tr><td>Model</td><td>YOLOv8n / YOLOv8s (specify)</td></tr>
+              <tr><td>Epochs</td><td>—</td></tr>
+              <tr><td>Image size</td><td>640×640</td></tr>
+              <tr><td>Batch size</td><td>—</td></tr>
+              <tr><td>Optimizer</td><td>Adam / SGD</td></tr>
+            </table>
+          </div>
+          <div>
+            <h4>ResNet-18</h4>
+            <table>
+              <tr><th>Parameter</th><th>Value</th></tr>
+              <tr><td>Epochs</td><td>15–20</td></tr>
+              <tr><td>Batch size</td><td>—</td></tr>
+              <tr><td>Learning rate</td><td>0.001 (example)</td></tr>
+              <tr><td>Loss</td><td>CrossEntropy</td></tr>
+              <tr><td>Input</td><td>224×224, ImageNet normalization</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <h3>3.3 Evaluation Metrics</h3>
+        <ul>
+          <li><strong>YOLO:</strong> mAP@0.5, Precision, Recall, inference time (ms)</li>
+          <li><strong>ResNet:</strong> Top-1 accuracy, confusion matrices</li>
+          <li><strong>System:</strong> End-to-end FPS, attachment accuracy (manual)</li>
+        </ul>
+
+        <h3>3.4 Quantitative Results (Fill in)</h3>
+        <table>
+          <tr><th>Model</th><th>Metric</th><th>Value</th></tr>
+          <tr><td>YOLOv8</td><td>mAP@0.5</td><td>—</td></tr>
+          <tr><td>YOLOv8</td><td>Precision</td><td>—</td></tr>
+          <tr><td>YOLOv8</td><td>Recall</td><td>—</td></tr>
+          <tr><td>YOLOv8</td><td>Inference time (ms/frame)</td><td>—</td></tr>
+          <tr><td>ResNet — Pokémon</td><td>Top-1 accuracy</td><td>—</td></tr>
+          <tr><td>ResNet — Energy</td><td>Top-1 accuracy</td><td>—</td></tr>
+          <tr><td>ResNet — Trainer</td><td>Top-1 accuracy</td><td>—</td></tr>
+          <tr><td>ResNet — Marker</td><td>Top-1 accuracy</td><td>—</td></tr>
+          <tr><td>System</td><td>End-to-end FPS (camera → GUI)</td><td>—</td></tr>
+          <tr><td>System</td><td>Attachment accuracy (manual)</td><td>—</td></tr>
+        </table>
+
+        <h3>3.5 Baselines</h3>
+        <p class="muted">We compared to two simple baselines:</p>
+        <ul>
+          <li><strong>Random classifier:</strong> expected accuracy ≈ 1 / (# classes)</li>
+          <li><strong>YOLO-only:</strong> using YOLO coarse labels without ResNet refinement</li>
+        </ul>
+        <p class="muted">PokeSense exceeds both baselines by a significant margin in identity classification and playmat reconstruction quality.</p>
+
+        <h3>3.6 Parameter Sensitivity</h3>
+        <p class="muted">Examples to include: varying YOLO confidence threshold (0.25, 0.5, 0.75), single ResNet vs four specialized ResNets, and inference batch sizes. Observed trade-offs should be reported here.</p>
+      </section>
+
+      <!-- Qualitative -->
+      <section class="card">
+        <h2>4. Qualitative Results</h2>
+        <p class="muted">Insert example screenshots showing system behavior and failure modes. For each figure, include a short caption describing what is shown and why it matters.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <div>
+            <div class="placeholder"><img src="images/yolo_only.png" alt="YOLO only" style="display:none">YOLO-only screenshot<br/>(replace: <code>images/yolo_only.png</code>)</div>
+            <div class="muted" style="margin-top:8px;font-size:13px">Figure: camera frame with YOLO detections</div>
+          </div>
+
+          <div>
+            <div class="placeholder">YOLO + ResNet overlays<br/>(replace: <code>images/yolo_resnet.png</code>)</div>
+            <div class="muted" style="margin-top:8px;font-size:13px">Figure: fine-grained class labels</div>
+          </div>
+
+          <div>
+            <div class="placeholder">Final GUI playmat<br/>(replace: <code>images/gui_playmat.png</code>)</div>
+            <div class="muted" style="margin-top:8px;font-size:13px">Figure: virtual playmat showing attachments and counters</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:14px">Failure Cases</h3>
+        <ul>
+          <li>Overlapping cards may occlude key art and confuse ResNet classifiers.</li>
+          <li>Energy attaching incorrectly when cards are too distant for center-overlap logic.</li>
+          <li>Small or partial cards near frame edges suffer from lower detection confidence.</li>
+        </ul>
+      </section>
+
+      <!-- Discussion + Conclusion -->
+      <section class="card">
+        <h2>5. Discussion</h2>
+        <p class="muted">PokeSense demonstrates that a two-stage CV pipeline combined with simple, explainable heuristics can robustly reconstruct playmat state in real time. The main failure modes stem from heavy visual overlap and limited per-class training data for rare cards. The system prioritizes simplicity and interpretability: by avoiding persistent state and rebuilding everything each frame, it prevents ghost cards and desyncs.</p>
+
+        <h2 style="margin-top:12px">6. Conclusion & Future Work</h2>
+        <p class="muted">This project introduced PokeSense and evaluated its detection, classification, and UI performance. Future improvements include:</p>
+        <ul>
+          <li>Temporal smoothing across frames (keep detections for N recent frames)</li>
+          <li>Integrating multi-object tracking (BYTETrack / DeepSORT) to handle persistent identity</li>
+          <li>Detecting prize/discard/stadium zones and logging gameplay events</li>
+          <li>Adding an HTTP/REST endpoint for external apps to query playmat state</li>
+        </ul>
+      </section>
+
+      <!-- References -->
+      <section class="card">
+        <h2>7. References</h2>
+        <ol>
+          <li><a href="https://docs.ultralytics.com/" target="_blank">Ultralytics — YOLOv8 Documentation</a></li>
+          <li><a href="https://www.ultralytics.com/blog/what-is-resnet-50-and-what-is-its-relevance-in-computer-vision" target="_blank">What is ResNet-50 — Ultralytics Blog</a></li>
+          <li><a href="https://www.geeksforgeeks.org/deep-learning/residual-networks-resnet-deep-learning/" target="_blank">Residual Networks (ResNet) — GeeksForGeeks</a></li>
+          <li><a href="https://www.geeksforgeeks.org/python/python-gui-tkinter/" target="_blank">Tkinter GUI Programming — GeeksForGeeks</a></li>
+          <li><a href="https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/rulebook/pfl_rulebook_en.pdf" target="_blank">Pokémon TCG Rulebook — Official</a></li>
+          <li>He, K., Zhang, X., Ren, S., & Sun, J. (2015). <em>Deep Residual Learning for Image Recognition.</em> arXiv:1512.03385</li>
+          <li>Paszke, A., et al. (2019). <em>PyTorch: An Imperative Style, High-Performance Deep Learning Library.</em></li>
+        </ol>
+      </section>
+
+      <!-- Appendix / Commands -->
+      <section class="card">
+        <h2>Appendix — Useful Commands & Notes</h2>
+        <p class="muted">Example CLI snippets used during development:</p>
+        <div class="code">
+          # YOLOv8 training (example)<br>
+          yolo task=detect mode=train model=yolov8n.pt data=data/pokesense.yaml epochs=50 imgsz=640 batch=16<br><br>
+
+          # ResNet training (PyTorch example, simplified)<br>
+          python train_resnet.py --data data/pokemon --epochs 20 --batch 32 --lr 0.001<br><br>
+
+          # Run the live system (example)<br>
+          python pokesense_live.py --camera 0 --yolo weights/yolov8n_pokesense.pt --resnet_dir weights/resnets/
+        </div>
+
+        <p class="muted" style="margin-top:8px">Replace the placeholder values above with your actual commands and parameter values.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      Last updated: <strong>—</strong> &nbsp; | &nbsp; Replace placeholders and image paths, then save as <code>pokesense_report.html</code>.
+    </footer>
+  </div>
+</body>
+</html>

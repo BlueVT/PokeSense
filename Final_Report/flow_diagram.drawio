@@ -1,0 +1,49 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.0.3 Chrome/140.0.7339.249 Electron/38.7.0 Safari/537.36" version="29.0.3">
+  <diagram name="Page-1" id="WxOMzxS3sZxcIddGd3wc">
+    <mxGraphModel dx="2466" dy="1201" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=23;strokeWidth=5;" edge="1" parent="1" source="VIMmoFnQAj5Gyjm7NsMX-1" target="VIMmoFnQAj5Gyjm7NsMX-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-1" value="&lt;b&gt;Camera Capture&lt;/b&gt;&lt;div&gt;(Live frame)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=23;" vertex="1" parent="1">
+          <mxGeometry x="-178" y="478.75" width="185" height="129.5" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=5;" edge="1" parent="1" source="VIMmoFnQAj5Gyjm7NsMX-2" target="VIMmoFnQAj5Gyjm7NsMX-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-2" value="&lt;b&gt;YOLOv8 Object Detection&lt;/b&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Pokémon&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Energy&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Trainer&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Marker&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Dice&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;fillColor=#f8cecc;strokeColor=#b85450;fontSize=23;" vertex="1" parent="1">
+          <mxGeometry x="86" y="383.5" width="236" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=5;" edge="1" parent="1" source="VIMmoFnQAj5Gyjm7NsMX-3" target="VIMmoFnQAj5Gyjm7NsMX-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-3" value="&lt;b&gt;Crop Detections&lt;/b&gt;&lt;div&gt;(Bounding Boxes&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=23;" vertex="1" parent="1">
+          <mxGeometry x="375" y="473.25" width="139" height="140.5" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=5;" edge="1" parent="1" source="VIMmoFnQAj5Gyjm7NsMX-4" target="VIMmoFnQAj5Gyjm7NsMX-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-4" value="&lt;div&gt;&lt;b&gt;Multi-Stage Resnet Classification&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;ResNet - Pokémon&lt;/li&gt;&lt;li&gt;ResNet - Energy&lt;/li&gt;&lt;li&gt;ResNet - Trainer&lt;/li&gt;&lt;li&gt;ResNet - Markers/Dice&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=23;" vertex="1" parent="1">
+          <mxGeometry x="566" y="398" width="305" height="291" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=5;" edge="1" parent="1" source="VIMmoFnQAj5Gyjm7NsMX-5" target="VIMmoFnQAj5Gyjm7NsMX-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-5" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;b&gt;Overlap-Based Assignment&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;Active Pokémon&lt;/li&gt;&lt;li&gt;Bench Pokémon&lt;/li&gt;&lt;li&gt;Energy/Markers Attachments&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=23;" vertex="1" parent="1">
+          <mxGeometry x="926" y="411.5" width="248" height="264" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=5;" edge="1" parent="1" source="VIMmoFnQAj5Gyjm7NsMX-6" target="VIMmoFnQAj5Gyjm7NsMX-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-6" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;b&gt;Tkinter GUI Rendering&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;Camera Canvas (YOLO Boxes)&lt;/li&gt;&lt;li&gt;Playmat Canvas (State)&lt;/li&gt;&lt;li&gt;Damage Counter Buttons&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=23;" vertex="1" parent="1">
+          <mxGeometry x="1271" y="373" width="239" height="341" as="geometry" />
+        </mxCell>
+        <mxCell id="VIMmoFnQAj5Gyjm7NsMX-7" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;b&gt;User Interface / Output&amp;nbsp;&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;Damage Adjustments&lt;/li&gt;&lt;li&gt;Game State Display&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=23;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="353.5" width="178" height="380" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
